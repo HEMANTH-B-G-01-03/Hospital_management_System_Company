@@ -229,10 +229,49 @@
 // runAnalytics()
 
 
+// require('dotenv').config()
+// const getSnowflakeConnection = require('./config/snowflake')
+
+// async function verifyPatients() {
+//   let conn
+
+//   try {
+//     conn = await getSnowflakeConnection()
+
+//     conn.execute({
+//       sqlText: `
+//         SELECT NAME, AGE, GENDER
+//         FROM NEXUSCARE_DB.HOSPITAL.PATIENTS
+//         LIMIT 10
+//       `,
+//       complete: (err, stmt, rows) => {
+//         if (err) {
+//           console.error('Query failed:', err.message)
+//         } else {
+//           console.log('Verified patient records:')
+//           console.table(rows)
+//         }
+
+//         conn.destroy(() => {
+//           console.log('Connection closed.')
+//         })
+//       }
+//     })
+//   } catch (error) {
+//     console.error('Connection error:', error.message)
+//     if (conn) conn.destroy()
+//   }
+// }
+
+// verifyPatients()
+
+
+
+
 require('dotenv').config()
 const getSnowflakeConnection = require('./config/snowflake')
 
-async function verifyPatients() {
+async function fixPatientColumns() {
   let conn
 
   try {
@@ -240,16 +279,19 @@ async function verifyPatients() {
 
     conn.execute({
       sqlText: `
-        SELECT NAME, AGE, GENDER
-        FROM NEXUSCARE_DB.HOSPITAL.PATIENTS
-        LIMIT 10
+        UPDATE NEXUSCARE_DB.HOSPITAL.PATIENTS
+        SET
+          NAME = RAW_DOCUMENT:name::STRING,
+          AGE = TRY_TO_NUMBER(RAW_DOCUMENT:age::STRING),
+          GENDER = RAW_DOCUMENT:gender::STRING
+        WHERE RAW_DOCUMENT IS NOT NULL
       `,
-      complete: (err, stmt, rows) => {
+      complete: (err, stmt) => {
         if (err) {
-          console.error('Query failed:', err.message)
+          console.error('Update failed:', err.message)
         } else {
-          console.log('Verified patient records:')
-          console.table(rows)
+          console.log('Patient columns updated successfully!')
+          console.log('Rows affected:', stmt.getNumRowsUpdated())
         }
 
         conn.destroy(() => {
@@ -258,9 +300,9 @@ async function verifyPatients() {
       }
     })
   } catch (error) {
-    console.error('Connection error:', error.message)
+    console.error('Error:', error.message)
     if (conn) conn.destroy()
   }
 }
 
-verifyPatients()
+fixPatientColumns()
