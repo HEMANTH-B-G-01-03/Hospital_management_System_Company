@@ -18,7 +18,8 @@ const authedLinks = {
     { to: '/records', label: 'Records' },
     { to: '/billing', label: 'Billing' },
     { to: '/doctors', label: 'Doctors' },
-    { to: '/reports', label: 'Reports' }
+    { to: '/reports', label: 'Reports' },
+    { to: '/analytics', label: 'Analytics' }
   ],
   doctor: [
     { to: '/dashboard', label: 'Dashboard' },
