@@ -116,7 +116,7 @@ export default function Login() {
         <p className="mt-6 text-center text-sm text-ink-muted">
           Don't have an account? <Link to="/signup" className="text-bio hover:underline">Create one</Link>
         </p>
-        <p className="mt-2 text-center text-xs text-ink-faint">Demo mode — any email and password will sign you in.</p>
+        {/* <p className="mt-2 text-center text-xs text-ink-faint">Demo mode — any email and password will sign you in.</p> */}
       </motion.div>
     </div>
   )
