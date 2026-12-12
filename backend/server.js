@@ -14,9 +14,11 @@ const billingRoutes = require('./routes/billing')
 const reportRoutes = require('./routes/reports')
 const dashboardRoutes = require('./routes/dashboard')
 const app = express()
+const analyticsRoutes = require('./routes/analytics')
 
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173', credentials: true }))
 app.use(express.json())
+app.use('/api/analytics', analyticsRoutes)
 app.use(express.urlencoded({ extended: true }))
 if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'))
 
@@ -44,3 +46,4 @@ async function start() {
 start()
 
 module.exports = app
+
